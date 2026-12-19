@@ -1,0 +1,44 @@
+{
+  "title": "Sariq Avtobus: Maktab Yo'li",
+  "schoolName": "12-umumta'lim maktabi",
+  "students": [
+    {"id": "aziz",     "name": "Aziz",     "gender": "m", "grade": 5},
+    {"id": "malika",   "name": "Malika",   "gender": "f", "grade": 3},
+    {"id": "jasur",    "name": "Jasur",    "gender": "m", "grade": 7},
+    {"id": "dilnoza",  "name": "Dilnoza",  "gender": "f", "grade": 6},
+    {"id": "sardor",   "name": "Sardor",   "gender": "m", "grade": 2},
+    {"id": "madina",   "name": "Madina",   "gender": "f", "grade": 8},
+    {"id": "bekzod",   "name": "Bekzod",   "gender": "m", "grade": 4},
+    {"id": "nilufar",  "name": "Nilufar",  "gender": "f", "grade": 5},
+    {"id": "otabek",   "name": "Otabek",   "gender": "m", "grade": 9},
+    {"id": "shahzoda", "name": "Shahzoda", "gender": "f", "grade": 1},
+    {"id": "timur",    "name": "Timur",    "gender": "m", "grade": 6},
+    {"id": "zarina",   "name": "Zarina",   "gender": "f", "grade": 4}
+  ],
+  "schedule": {
+    "dayStart": "06:40",
+    "studentsOut": "06:50",
+    "schoolStart": "08:00",
+    "schoolEnd": "14:30",
+    "tripStart": "08:30",
+    "tripStayMinutes": 120
+  },
+  "economy": {
+    "startMoney": 300,
+    "payPerStudent": 14,
+    "onTimeBonus": 40,
+    "lateFinePerMinute": 2,
+    "fuelPricePerLiter": 1.15,
+    "washPrice": 18,
+    "repairPerPoint": 3.5,
+    "fines": {
+      "speeding": 25,
+      "redLight": 60,
+      "doorsOpenDriving": 40,
+      "standingStudent": 30,
+      "collision": 35,
+      "noStopArm": 20
+    }
+  },
+  "speedLimits": {"town": 50, "schoolZone": 30, "mountain": 40}
+}

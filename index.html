@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#10141c">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Sariq Avtobus">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="static/icon.png">
+  <link rel="apple-touch-icon" href="static/icon-192.png">
+  <title>Sariq Avtobus: Maktab Yo'li</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚌</text></svg>">
+  <link rel="stylesheet" href="static/css/style.css">
+  <script type="importmap">
+  { "imports": { "three": "./static/vendor/three.module.js", "three/addons/": "./static/vendor/addons/" } }
+  </script>
+</head>
+<body>
+  <div id="game"></div>
+
+  <!-- loading -->
+  <div id="loading">
+    <div class="brand"><span class="logo">🚌</span><div><h1>Sariq Avtobus</h1><p>Maktab Yo'li</p></div></div>
+    <div class="load-track"><div id="load-bar"></div></div>
+    <div id="load-text">Yuklanmoqda...</div>
+  </div>
+
+  <!-- main menu -->
+  <div id="menu">
+    <div class="menu-panel">
+      <div class="brand"><span class="logo">🚌</span><div><h1>Sariq Avtobus</h1><p>Maktab Yo'li · Haydovchi simulyatori</p></div></div>
+      <label class="field">Haydovchi ismi<input id="driver-name" maxlength="24" placeholder="Haydovchi" autocomplete="off"></label>
+      <button id="btn-continue" class="primary">▶ Davom ettirish</button>
+      <div id="save-info" class="dim small"></div>
+      <button id="btn-new" class="primary alt">✚ Yangi martaba</button>
+      <button id="btn-help" class="ghost">⌨ Boshqaruv</button>
+      <div class="opts">
+        <label>Grafika<select id="opt-quality"><option value="high">Yuqori</option><option value="medium">O'rta</option><option value="low">Past</option></select></label>
+        <label>Ovoz<input id="opt-volume" type="range" min="0" max="1" step="0.05"></label>
+      </div>
+    </div>
+    <div class="menu-side">
+      <div class="card glass">
+        <h3>Sizning vazifangiz</h3>
+        <ul class="feat">
+          <li>🏠 Har bir o'quvchini <b>o'z uyidan</b> oling</li>
+          <li>🏫 08:00 gacha <b>maktabga</b> yetkazing, 14:30 da uyga qaytaring</li>
+          <li>⛰️ Dam olish kunlari — <b>tog' va ko'lga</b> sayohat</li>
+          <li>⛽ Zapravka, 🧽 avtomoyka, 🔧 ta'mirlash</li>
+          <li>🚦 Svetofor, tezlik, STOP belgisi — qoidalarga rioya qiling</li>
+        </ul>
+      </div>
+      <div class="card glass"><h3>🏆 Eng yaxshi kunlar</h3><ol id="leaders"><li class="dim">Yuklanmoqda...</li></ol></div>
+    </div>
+  </div>
+
+  <!-- help -->
+  <div id="help" class="modal">
+    <div class="card">
+      <h2>Boshqaruv</h2>
+      <div class="keys">
+        <div><kbd>W</kbd><kbd>S</kbd> Gaz / Tormoz (to'xtab tursa S — orqaga)</div>
+        <div><kbd>A</kbd><kbd>D</kbd> Rul</div>
+        <div><kbd>Space</kbd> Qo'l tormozi</div>
+        <div><kbd>O</kbd> Eshik + STOP belgisi</div>
+        <div><kbd>Q</kbd><kbd>E</kbd> Burilish chiroqlari</div>
+        <div><kbd>X</kbd> Avariya chiroqlari</div>
+        <div><kbd>L</kbd> Faralar</div>
+        <div><kbd>H</kbd> Signal</div>
+        <div><kbd>F</kbd> Zapravka / moyka / kunni yakunlash</div>
+        <div><kbd>T</kbd> Vaqtni o'tkazish</div>
+        <div><kbd>C</kbd> Kamera · <kbd>M</kbd> Ko'zgular · <kbd>N</kbd> Ismlar</div>
+        <div><kbd>Sichqoncha</kbd> Kabinada atrofga qarash</div>
+        <div><kbd>P</kbd>/<kbd>Esc</kbd> Pauza</div>
+        <div>🎮 Geympad: RT/LT, chap stik, A — eshik, X — F, Y — kamera</div>
+      </div>
+      <p class="dim small">Maslahat: bekatga yetmasdan sekinlang — sariq chiroqlar yonadi. To'liq to'xtab <kbd>O</kbd> ni bosing: qizil chiroqlar va STOP belgisi chiqadi, boshqa mashinalar to'xtaydi. Bolalar o'tirmaguncha yurmang!</p>
+      <button id="btn-help-close" class="primary">Tushunarli</button>
+    </div>
+  </div>
+
+  <!-- HUD -->
+  <div id="hud">
+    <div id="top-left" class="glass">
+      <div class="clock"><span id="hud-time">06:40</span><span id="hud-weather" class="small"></span></div>
+      <div id="hud-day" class="small dim"></div>
+      <div class="row"><span id="hud-money" class="money"></span><span id="hud-rep" class="stars"></span></div>
+    </div>
+    <div id="objective" class="glass">
+      <div class="obj-head"><span id="obj-title"></span><span id="obj-count"></span></div>
+      <div id="obj-text"></div>
+      <div id="obj-target"></div>
+    </div>
+    <div id="toasts"></div>
+    <div id="phase"></div>
+    <div id="banner"></div>
+    <canvas id="minimap" width="230" height="230"></canvas>
+    <div id="dash">
+      <div id="limit-sign">50</div>
+      <canvas id="speedo" width="220" height="220"></canvas>
+      <div class="bars glass">
+        <div class="bar"><span>⛽</span><div class="track"><div id="bar-fuel"></div></div></div>
+        <div class="bar"><span>🧽</span><div class="track"><div id="bar-dirt"></div></div></div>
+        <div class="bar"><span>🔧</span><div class="track"><div id="bar-dmg"></div></div></div>
+      </div>
+      <div class="inds glass">
+        <span id="ind-left" class="ind blink">◀</span>
+        <span id="ind-park" class="ind red" title="Qo'l tormozi">(P)</span>
+        <span id="ind-door" class="ind amber" title="Eshik">🚪</span>
+        <span id="ind-stop" class="ind red" title="STOP">STOP</span>
+        <span id="ind-lights" class="ind green" title="Faralar">💡</span>
+        <span id="ind-engine" class="ind red" title="Motor">⚙</span>
+        <span id="ind-right" class="ind blink">▶</span>
+      </div>
+    </div>
+    <div id="hint"></div>
+    <div id="fps"></div>
+  </div>
+
+  <!-- pause -->
+  <div id="pause" class="modal">
+    <div class="card"><h2>Pauza</h2>
+      <button id="btn-resume" class="primary">▶ Davom etish</button>
+      <button id="btn-save-quit" class="ghost">💾 Saqlash va menyuga</button>
+    </div>
+  </div>
+
+  <!-- day report -->
+  <div id="report" class="modal"><div class="card wide"></div></div>
+
+  <script type="module" src="static/js/main.js"></script>
+</body>
+</html>
